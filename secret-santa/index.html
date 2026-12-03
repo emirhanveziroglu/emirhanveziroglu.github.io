@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0f3b2e;--pine2:#164d3c;--berry:#c8102e;--berry2:#9e0c24;--gold:#f2c14e;--snow:#fffaf3;--ink:#1d2a25;--muted:#5d6b65;--line:#e6ddd0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;font:16px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--pine) radial-gradient(ellipse at 50% -10%,#1f6b52 0%,var(--pine) 60%) fixed;overflow-x:clip}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px 64px}
+header{text-align:center;color:var(--snow);margin-bottom:18px}
+h1{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;font-size:clamp(40px,9vw,64px);line-height:1.05;margin:0;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+h1 span{color:var(--gold)}
+header p{margin:6px 0 0;opacity:.85}
+.card{background:var(--snow);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 18px 40px rgba(0,0,0,.28);margin-bottom:20px;position:relative}
+.card.ribbon::before{content:"";position:absolute;inset:0 auto 0 28px;width:14px;background:var(--berry);border-radius:0;opacity:.9}
+.card.ribbon{padding-left:clamp(56px,8vw,64px)}
+h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0 0 12px;color:var(--pine)}
+h3{font-size:17px;margin:20px 0 8px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:15px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--pine2)}
+button{font:inherit;font-weight:800;min-height:46px;padding:10px 20px;border:0;border-radius:999px;cursor:pointer;background:var(--berry);color:#fff;transition:transform .15s,background .15s}
+button:hover{background:var(--berry2)}button:active{transform:scale(.97)}
+button.ghost{background:transparent;color:var(--pine);border:2px solid var(--line)}
+button.ghost:hover{background:#f3ece1}
+button.small{min-height:36px;padding:6px 14px;font-size:14px}
+button.green{background:var(--pine2)}button.green:hover{background:var(--pine)}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.err{color:var(--berry);font-weight:700;margin:10px 0 0;min-height:1em}
+.ok{color:var(--pine2);font-weight:700}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.gift{display:grid;place-items:center;text-align:center;padding:6px 0 4px}
+.gift svg{width:min(240px,62vw);height:auto;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.gift .lid{transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-origin:120px 92px}
+.gift.open .lid{transform:translate(30px,-70px) rotate(18deg)}
+.gift svg:focus{outline:none}.gift svg:focus-visible{outline:3px solid var(--gold);border-radius:12px}
+.reveal{width:100%;opacity:0;transform:translateY(10px);transition:.5s .35s}
+.gift.open .reveal{opacity:1;transform:none}
+.tag{display:inline-block;background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:14px 22px;margin-top:8px}
+.tag b{display:block;font-family:"Berkshire Swash",Georgia,serif;font-weight:400;font-size:clamp(30px,7vw,44px);color:var(--berry);line-height:1.1}
+.wish{white-space:pre-wrap;text-align:left;background:#f6f0e6;border-radius:12px;padding:12px 14px;margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.fact{background:#f6f0e6;border-radius:12px;padding:10px 14px}.fact small{display:block;color:var(--muted);font-size:13px}
+ul.people{list-style:none;padding:0;margin:8px 0 0}
+ul.people li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.people li:last-child{border:0}
+.who{flex:1 1 180px}.who small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.pill{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:#e8f3ee;color:var(--pine2);white-space:nowrap}
+.pill.wait{background:#fbeaec;color:var(--berry2)}
+.copybox{display:flex;gap:8px;flex-wrap:wrap}.copybox input{flex:1 1 220px}
+.modal{position:fixed;inset:0;background:rgba(6,25,19,.6);display:grid;place-items:center;z-index:5;padding:16px}
+.modal .card{max-width:420px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--snow);margin-bottom:14px;flex-wrap:wrap}
+.top button{background:rgba(255,255,255,.12)}.top button:hover{background:rgba(255,255,255,.22)}
+@media (prefers-reduced-motion:reduce){.gift .lid,.reveal{transition:none}#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <header><h1>Secret <span>Santa</span></h1><p>Draw names, keep secrets, give something lovely.</p></header>
+
+  <section id="v-loading" class="card"><p class="muted">Warming up the sleigh…</p></section>
+
+  <!-- First-time organiser setup -->
+  <section id="v-setup" class="card ribbon hidden">
+    <h2>Start your Secret Santa</h2>
+    <p class="muted">You are the first one here, so you become the organiser. You can invite friends, then draw names — but you will only ever see your own match.</p>
+    <form id="f-setup">
+      <label for="s-name">Your name</label><input id="s-name" autocomplete="name" required>
+      <label for="s-email">Your email</label><input id="s-email" type="email" autocomplete="email" required>
+      <label for="s-pw">Choose a password</label><input id="s-pw" type="password" minlength="6" autocomplete="new-password" required>
+      <div class="row"><button>Create the group</button></div>
+      <p class="err" id="e-setup"></p>
+    </form>
+  </section>
+
+  <!-- Login / join -->
+  <section id="v-login" class="card ribbon hidden">
+    <h2 id="l-title">Welcome, elf!</h2>
+    <form id="f-login">
+      <label for="l-email">Your email</label>
+      <input id="l-email" type="email" autocomplete="email" required>
+      <div id="l-pwwrap" class="hidden">
+        <label for="l-pw" id="l-pwlabel">Password</label>
+        <input id="l-pw" type="password" minlength="6">
+        <div id="l-pw2wrap" class="hidden"><label for="l-pw2">Repeat password</label><input id="l-pw2" type="password" minlength="6" autocomplete="new-password"></div>
+      </div>
+      <p class="muted" id="l-hint">Use the email the organiser invited.</p>
+      <div class="row"><button id="l-btn">Continue</button><button type="button" class="ghost hidden" id="l-back">Use another email</button></div>
+      <p class="err" id="e-login"></p>
+    </form>
+  </section>
+
+  <!-- Logged in -->
+  <section id="v-home" class="hidden">
+    <div class="top"><span>Hi, <b id="h-name"></b> 🎄</span><button class="small" id="b-logout">Log out</button></div>
+
+    <div class="card">
+      <h2>Your giftee</h2>
+      <div id="g-wait"><p class="muted">Names haven't been drawn yet. Add your wishlist below and check back once the organiser draws names.</p></div>
+      <div id="g-ready" class="gift hidden">
+        <svg viewBox="0 0 240 220" role="button" tabindex="0" aria-label="Unwrap your gift" id="g-box">
+          <rect x="30" y="100" width="180" height="110" rx="10" fill="#c8102e"/>
+          <rect x="30" y="100" width="180" height="22" fill="#9e0c24" opacity=".5"/>
+          <rect x="108" y="100" width="24" height="110" fill="#f2c14e"/>
+          <g class="lid">
+            <rect x="18" y="76" width="204" height="32" rx="8" fill="#e0213f"/>
+            <rect x="108" y="76" width="24" height="32" fill="#f2c14e"/>
+            <path d="M120 76c-30-34-62-22-50-6 8 10 34 8 50 6zm0 0c30-34 62-22 50-6-8 10-34 8-50 6z" fill="#f2c14e" stroke="#d9a42f" stroke-width="3"/>
+            <circle cx="120" cy="74" r="9" fill="#d9a42f"/>
+          </g>
+        </svg>
+        <p class="muted" id="g-cta">Tap the present to unwrap it.</p>
+        <div class="reveal" id="g-reveal">
+          <div class="tag">You are buying for<b id="g-name"></b></div>
+          <div id="g-wishwrap"><h3>Their wishlist</h3><div class="wish" id="g-wish"></div></div>
+          <p class="muted" id="g-nowish">They haven't written a wishlist yet. Check back later!</p>
+        </div>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+
+    <div class="card">
+      <h2>Your wishlist</h2>
+      <p class="muted">Your Secret Santa will see this. Sizes, hobbies, things you'd love (or hate).</p>
+      <textarea id="w-text" maxlength="2000" aria-label="Your wishlist"></textarea>
+      <div class="row"><button class="green" id="w-save">Save wishlist</button><span id="w-msg" class="ok"></span></div>
+    </div>
+
+    <div class="card" id="c-people">
+      <h2>Who's in</h2>
+      <ul class="people" id="p-list"></ul>
+    </div>
+
+    <!-- Admin -->
+    <div class="card ribbon hidden" id="c-admin">
+      <h2>Organiser tools</h2>
+      <h3>Invite link</h3>
+      <p class="muted">Send this link to everyone. They sign in with the email you add below and pick their own password.</p>
+      <div class="copybox"><input id="a-link" readonly aria-label="Invite link"><button type="button" class="green small" id="a-copy">Copy</button></div>
+
+      <h3>Add people</h3>
+      <form id="f-add" class="row" style="margin-top:0">
+        <input id="a-name" placeholder="Name" aria-label="Name" style="flex:1 1 140px" required>
+        <input id="a-email" type="email" placeholder="email@example.com" aria-label="Email" style="flex:2 1 200px" required>
+        <button>Add</button>
+      </form>
+      <p class="err" id="e-add"></p>
+      <ul class="people" id="a-list"></ul>
+
+      <h3>Details everyone sees</h3>
+      <form id="f-set">
+        <div class="facts" style="margin-top:0">
+          <div><label for="a-budget" style="margin-top:0">Budget</label><input id="a-budget" placeholder="€25"></div>
+          <div><label for="a-date" style="margin-top:0">Gift exchange</label><input id="a-date" placeholder="Dec 24, 7 pm at mine"></div>
+        </div>
+        <label for="a-note">Note</label><input id="a-note" placeholder="Wrap it nicely! No socks.">
+        <div class="row"><button class="green small">Save details</button><span id="a-setmsg" class="ok"></span></div>
+      </form>
+
+      <h3>Draw names</h3>
+      <p class="muted" id="a-drawinfo"></p>
+      <div class="row"><button id="a-draw">🎲 Draw names</button><button class="ghost hidden" id="a-reset">Reset the draw</button></div>
+      <p class="err" id="e-draw"></p>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="modal"><div class="card"><h2 id="m-title"></h2><p id="m-text"></p><div class="row"><button id="m-yes">Yes</button><button class="ghost" id="m-no">Cancel</button></div></div></div>
+
+<script>
+{
+const SUPABASE_URL = "https://ysikpvtyiefdgdjebkej.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7Cs-N0XX6HSgLVJqJKfRfA_5Gq8pFXx";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token = null; try { token = localStorage.getItem("santa_token"); } catch (e) {}
+const saveToken = t => { token = t; try { t ? localStorage.setItem("santa_token", t) : localStorage.removeItem("santa_token"); } catch (e) {} };
+
+async function rpc(fn, args = {}) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(args)
+  });
+  const txt = await r.text();
+  const data = txt ? JSON.parse(txt) : null;
+  if (!r.ok) throw new Error((data && data.message) || "Something went wrong");
+  return data;
+}
+
+function show(view) { for (const v of ["loading", "setup", "login", "home"]) $("v-" + v).classList.toggle("hidden", v !== view); }
+function busy(btn, on) { btn.disabled = on; }
+function ask(title, text) {
+  return new Promise(res => {
+    $("m-title").textContent = title; $("m-text").textContent = text; $("modal").classList.remove("hidden");
+    const done = v => { $("modal").classList.add("hidden"); $("m-yes").onclick = $("m-no").onclick = null; res(v); };
+    $("m-yes").onclick = () => done(true); $("m-no").onclick = () => done(false); $("m-yes").focus();
+  });
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  try {
+    if (token) { const me = await rpc("santa_me", { p_token: token }); if (me) return renderHome(me); saveToken(null); }
+    const st = await rpc("santa_status");
+    show(st.has_admin ? "login" : "setup");
+  } catch (e) { $("v-loading").innerHTML = `<p class="err">Couldn't reach the North Pole: ${esc(e.message)}. Try refreshing.</p>`; }
+}
+
+/* ---------- setup ---------- */
+$("f-setup").addEventListener("submit", async e => {
+  e.preventDefault(); const b = e.submitter; busy(b, true); $("e-setup").textContent = "";
+  try { saveToken(await rpc("santa_setup", { p_name: $("s-name").value, p_email: $("s-email").value, p_password: $("s-pw").value })); await refresh(); }
+  catch (err) { $("e-setup").textContent = err.message; } finally { busy(b, false); }
+});
+
+/* ---------- login / join ---------- */
+let mode = "email"; // email | new | ready
+function setMode(m) {
+  mode = m;
+  $("l-pwwrap").classList.toggle("hidden", m === "email");
+  $("l-pw2wrap").classList.toggle("hidden", m !== "new");
+  $("l-back").classList.toggle("hidden", m === "email");
+  $("l-email").readOnly = m !== "email";
+  $("l-pw").required = m !== "email"; $("l-pw2").required = m === "new";
+  $("l-pw").autocomplete = m === "new" ? "new-password" : "current-password";
+  $("l-title").textContent = m === "new" ? "Join the fun!" : m === "ready" ? "Welcome back!" : "Welcome, elf!";
+  $("l-pwlabel").textContent = m === "new" ? "Pick a password (6+ characters)" : "Password";
+  $("l-hint").textContent = m === "new" ? "First time here — choose a password you'll remember." : m === "ready" ? "" : "Use the email the organiser invited.";
+  $("l-btn").textContent = m === "new" ? "Set password & join" : m === "ready" ? "Log in" : "Continue";
+  $("e-login").textContent = "";
+  if (m !== "email") $("l-pw").focus();
+}
+$("l-back").onclick = () => { $("l-pw").value = $("l-pw2").value = ""; setMode("email"); $("l-email").focus(); };
+$("f-login").addEventListener("submit", async e => {
+  e.preventDefault(); const b = $("l-btn"); busy(b, true); $("e-login").textContent = "";
+  const email = $("l-email").value;
+  try {
+    if (mode === "email") {
+      const s = await rpc("santa_check", { p_email: email });
+      if (s === "unknown") $("e-login").textContent = "That email isn't on the list. Ask the organiser to add you.";
+      else setMode(s);
+    } else if (mode === "new") {
+      if ($("l-pw").value !== $("l-pw2").value) throw new Error("The passwords don't match");
+      saveToken(await rpc("santa_set_password", { p_email: email, p_password: $("l-pw").value })); await refresh();
+    } else {
+      saveToken(await rpc("santa_login", { p_email: email, p_password: $("l-pw").value })); await refresh();
+    }
+  } catch (err) { $("e-login").textContent = err.message; } finally { busy(b, false); }
+});
+
+/* ---------- home ---------- */
+async function refresh() {
+  const me = await rpc("santa_me", { p_token: token });
+  if (!me) { saveToken(null); setMode("email"); return show("login"); }
+  renderHome(me);
+}
+
+let unwrapped = false;
+function renderHome(me) {
+  show("home");
+  $("h-name").textContent = me.name;
+  // giftee
+  $("g-wait").classList.toggle("hidden", !!me.match);
+  $("g-ready").classList.toggle("hidden", !me.match);
+  if (me.match) {
+    $("g-name").textContent = me.match.name;
+    const w = (me.match.wishlist || "").trim();
+    $("g-wish").textContent = w;
+    $("g-wishwrap").classList.toggle("hidden", !w);
+    $("g-nowish").classList.toggle("hidden", !!w);
+  } else { unwrapped = false; $("g-ready").classList.remove("open"); }
+  $("g-wait").firstElementChild.textContent = me.drawn ? "Names were drawn before you were added. Ask the organiser to redo the draw." : "Names haven't been drawn yet. Add your wishlist below and check back once the organiser draws names.";
+  // facts
+  const facts = [["Budget", me.budget], ["Gift exchange", me.exchange_date], ["Note", me.note]].filter(f => f[1]);
+  $("facts").innerHTML = facts.map(([k, v]) => `<div class="fact"><small>${k}</small>${esc(v)}</div>`).join("");
+  $("facts").style.marginTop = facts.length ? "18px" : "0";
+  // wishlist
+  if (document.activeElement !== $("w-text")) $("w-text").value = me.wishlist || "";
+  // people
+  const joinedPill = p => p.joined ? `<span class="pill">Joined</span>` : `<span class="pill wait">Invited</span>`;
+  $("p-list").innerHTML = me.people.map(p => `<li><span class="who">${esc(p.name)}${p.is_admin ? ' <small>Organiser</small>' : ''}</span>${joinedPill(p)}</li>`).join("");
+  // admin
+  $("c-admin").classList.toggle("hidden", !me.is_admin);
+  $("c-people").classList.toggle("hidden", me.is_admin);
+  if (me.is_admin) renderAdmin(me);
+}
+
+$("g-box").addEventListener("click", unwrap);
+$("g-box").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); unwrap(); } });
+function unwrap() { if (unwrapped) return; unwrapped = true; $("g-ready").classList.add("open"); $("g-cta").classList.add("hidden"); burst(); }
+
+$("w-save").onclick = async () => {
+  const b = $("w-save"); busy(b, true); $("w-msg").textContent = "";
+  try { await rpc("santa_set_wishlist", { p_token: token, p_text: $("w-text").value }); $("w-msg").textContent = "Saved ✓"; setTimeout(() => $("w-msg").textContent = "", 2500); }
+  catch (err) { $("w-msg").textContent = err.message; } finally { busy(b, false); }
+};
+
+$("b-logout").onclick = async () => { try { await rpc("santa_logout", { p_token: token }); } catch (e) {} saveToken(null); unwrapped = false; $("g-ready").classList.remove("open"); $("g-cta").classList.remove("hidden"); $("l-email").value = $("l-pw").value = $("l-pw2").value = ""; setMode("email"); show("login"); };
+
+/* ---------- admin ---------- */
+function renderAdmin(me) {
+  $("a-link").value = location.href.split("#")[0];
+  $("a-budget").value = me.budget; $("a-date").value = me.exchange_date; $("a-note").value = me.note;
+  $("a-list").innerHTML = me.people.map(p => `<li data-id="${esc(p.id)}"><span class="who">${esc(p.name)}<small>${esc(p.email)}${p.is_admin ? " · Organiser (you)" : ""}</small></span>
+    ${p.joined ? '<span class="pill">Joined</span>' : '<span class="pill wait">Invited</span>'}
+    ${p.is_admin || me.drawn ? "" : `${p.joined ? '<button class="ghost small" data-act="reset">Reset password</button>' : ""}<button class="ghost small" data-act="remove" aria-label="Remove ${esc(p.name)}">Remove</button>`}</li>`).join("");
+  const n = me.people.length, joined = me.people.filter(p => p.joined).length;
+  $("a-drawinfo").textContent = me.drawn
+    ? "Names are drawn! Everyone can now log in to see who they're buying for. Not even you can see the full list."
+    : `${n} ${n === 1 ? "person" : "people"} on the list, ${joined} joined so far. People can still join after the draw to see their match.`;
+  $("a-draw").classList.toggle("hidden", me.drawn);
+  $("a-reset").classList.toggle("hidden", !me.drawn);
+  $("f-add").querySelectorAll("input,button").forEach(el => el.disabled = me.drawn);
+  $("e-add").textContent = me.drawn ? "Reset the draw to change who's in." : "";
+}
+
+$("a-copy").onclick = async () => { try { await navigator.clipboard.writeText($("a-link").value); $("a-copy").textContent = "Copied!"; } catch (e) { $("a-link").select(); $("a-copy").textContent = "Press Ctrl+C"; } setTimeout(() => $("a-copy").textContent = "Copy", 2000); };
+
+$("f-add").addEventListener("submit", async e => {
+  e.preventDefault(); const b = e.submitter; busy(b, true); $("e-add").textContent = "";
+  try { await rpc("santa_admin_add", { p_token: token, p_name: $("a-name").value, p_email: $("a-email").value }); $("a-name").value = $("a-email").value = ""; $("a-name").focus(); await refresh(); }
+  catch (err) { $("e-add").textContent = err.message; } finally { busy(b, false); }
+});
+
+$("a-list").addEventListener("click", async e => {
+  const btn = e.target.closest("button[data-act]"); if (!btn) return;
+  const li = btn.closest("li"), id = li.dataset.id, name = li.querySelector(".who").firstChild.textContent.trim();
+  const remove = btn.dataset.act === "remove";
+  if (!await ask(remove ? `Remove ${name}?` : `Reset ${name}'s password?`, remove ? "They'll be taken off the list." : "They'll choose a new password next time they sign in with their email.")) return;
+  try { await rpc(remove ? "santa_admin_remove" : "santa_admin_reset_password", { p_token: token, p_id: id }); await refresh(); }
+  catch (err) { $("e-add").textContent = err.message; }
+});
+
+$("f-set").addEventListener("submit", async e => {
+  e.preventDefault(); const b = e.submitter; busy(b, true);
+  try { await rpc("santa_admin_settings", { p_token: token, p_budget: $("a-budget").value, p_date: $("a-date").value, p_note: $("a-note").value }); $("a-setmsg").textContent = "Saved ✓"; setTimeout(() => $("a-setmsg").textContent = "", 2500); await refresh(); }
+  catch (err) { $("a-setmsg").textContent = err.message; } finally { busy(b, false); }
+});
+
+$("a-draw").onclick = async () => {
+  if (!await ask("Draw names now?", "Everyone gets a random person (never themselves). Nobody, including you, can see the full list — each person only sees their own match.")) return;
+  $("e-draw").textContent = "";
+  try { await rpc("santa_admin_draw", { p_token: token }); burst(); await refresh(); } catch (err) { $("e-draw").textContent = err.message; }
+};
+$("a-reset").onclick = async () => {
+  if (!await ask("Reset the draw?", "All matches are deleted. You can then change the list and draw again. Let everyone know their match changed!")) return;
+  try { await rpc("santa_admin_reset_draw", { p_token: token }); await refresh(); } catch (err) { $("e-draw").textContent = err.message; }
+};
+
+/* ---------- snow ---------- */
+const cv = $("snow"), cx = cv.getContext("2d"); let flakes = [], extra = [];
+function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; flakes = Array.from({ length: Math.min(120, innerWidth / 8 | 0) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: (Math.random() * 2.2 + .8) * devicePixelRatio, s: Math.random() * .6 + .3, d: Math.random() * 6 })); }
+function burst() { const c = ["#f2c14e", "#c8102e", "#fff", "#7fd1a8"]; for (let i = 0; i < 90; i++) extra.push({ x: cv.width / 2, y: cv.height / 3, vx: (Math.random() - .5) * 14 * devicePixelRatio, vy: (Math.random() * -10 - 2) * devicePixelRatio, c: c[i % 4], life: 90 }); }
+function tick(t) {
+  cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = "rgba(255,255,255,.8)";
+  for (const f of flakes) { f.y += f.s * devicePixelRatio; f.x += Math.sin(t / 1500 + f.d) * .4; if (f.y > cv.height) { f.y = -5; f.x = Math.random() * cv.width; } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 7); cx.fill(); }
+  extra = extra.filter(p => p.life-- > 0); for (const p of extra) { p.x += p.vx; p.y += p.vy; p.vy += .35 * devicePixelRatio; cx.fillStyle = p.c; cx.fillRect(p.x, p.y, 6 * devicePixelRatio, 6 * devicePixelRatio); }
+  requestAnimationFrame(tick);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { size(); addEventListener("resize", size); requestAnimationFrame(tick); }
+
+boot();
+}
+</script>
+</body>
+</html>
