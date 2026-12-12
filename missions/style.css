@@ -1307,3 +1307,163 @@ body:has(#map.placing) aside {
     display: none;
   }
 }
+
+.location-field {
+  margin: 14px 0;
+}
+.location-field label {
+  margin: 0 0 5px;
+}
+.location-choices {
+  display: flex;
+  gap: 7px;
+}
+.location-choices select#mission-place {
+  flex: 1;
+  margin: 0;
+  text-overflow: ellipsis;
+}
+.search-once {
+  font-size: 15px;
+  color: var(--pink);
+  background: #ef89b51c;
+  padding: 0 10px;
+  white-space: nowrap;
+  gap: 6px;
+}
+.search-once svg {
+  width: 17px;
+}
+#destination-summary {
+  overflow-wrap: anywhere;
+  margin-top: 7px;
+}
+#destination-summary.picked {
+  color: #ffabd0;
+  opacity: 1;
+}
+.drawer h3 {
+  margin: 12px 6px 2px;
+  font: 500 16px Oswald;
+  text-transform: uppercase;
+}
+.story-mark {
+  border-radius: 50%;
+  border: 1.5px solid #161323;
+  width: 24px;
+  height: 24px;
+  margin-inline: 2px;
+  box-shadow: 0 0 0 1px #fff3;
+}
+.story-mark svg {
+  width: 17px;
+}
+.pin.story b {
+  width: 29px;
+  height: 32px;
+}
+.pin.story b svg:not(.shield) {
+  width: 21px;
+  height: 21px;
+}
+.pin.story.selected b {
+  width: 32px;
+  height: 35px;
+}
+.pin.story.selected:after {
+  width: 54px;
+  height: 54px;
+}
+.pin.story span {
+  font-size: 18px;
+  top: 100%;
+}
+.pin.story.selected {
+  z-index: 3;
+}
+.story-card {
+  background: linear-gradient(108deg, #222235ed, #2d3042d6);
+  border-top-width: 3px;
+}
+.story-card .strip {
+  background: #202030;
+  margin-bottom: 13px;
+}
+.story-card .placard {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #f8cadc;
+  background: linear-gradient(120deg, #ff9cc3, #da618f);
+}
+.story-card .placard svg {
+  width: 26px;
+  height: 26px;
+}
+.venue {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.venue svg {
+  width: 16px;
+  color: var(--accent);
+}
+.venue small {
+  margin-top: 2px;
+}
+.story-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.story-tools .text {
+  font-size: 15px;
+  gap: 5px;
+}
+@media (max-width: 380px) {
+  .story-tools .text {
+    font-size: 14px;
+  }
+  .story-tools .text svg {
+    display: none;
+  }
+  #mode button {
+    padding-inline: 7px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 759px) {
+  dialog:has(.editor) {
+    padding-bottom: 0;
+  }
+  .editor .actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: #242438;
+    margin: 10px -20px 0;
+    padding: 10px 20px 15px;
+    border-top: 1px solid var(--line);
+  }
+  .editor output:not(:empty) {
+    padding: 0 0 16px;
+  }
+  .editor label {
+    margin: 10px 0;
+  }
+  .location-field {
+    margin: 10px 0;
+  }
+  .editor label[for="mission-place"] {
+    margin: 0 0 5px;
+  }
+  .editor textarea {
+    height: 58px;
+  }
+  #matches {
+    margin-bottom: 10px;
+  }
+}
