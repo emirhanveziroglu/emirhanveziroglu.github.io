@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180">
-<defs>
- <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe599"/><stop offset=".32" stop-color="#ff996d"/><stop offset=".62" stop-color="#ff499b"/><stop offset="1" stop-color="#c54ffe"/></linearGradient>
- <clipPath id="bands"><path d="M0 0h300v57H0zM0 60h300v12H0zM0 76h300v10H0zM0 91h300v9H0zM0 106h300v8H0zM0 121h300v6H0zM0 135h300v5H0zM0 149h300v4H0z"/></clipPath>
- <g id="tree" fill="#12152e"><path d="M-9 135Q12 69 0 0q25 59 9 135Z"/>
- <path d="M0 0Q-39-22-68 20l22-12 6-7-2 6 9-4 5-6-2 6Q-10-2 0 4Q-39-2-42 44l9-13 1-7 1 4 7-7 1-6 2 3Q-10 5 0 4q-18 17-11 38l4-13-1-6 2 2L3 6Q24 19 24 48l5-12-3-7 4 3Q35 8 6 1q22-7 50 14l-6-10 12 9Q47-20 4-5q9-14 26-15l-4-3 11 1Q13-38 0-7q-25-37-52-13l18-1 6-1-3 3Q-12-16 0 0Z"/></g>
-</defs>
-<circle cx="150" cy="93" r="89" fill="url(#sun)" clip-path="url(#bands)"/>
-<use href="#tree" transform="translate(82 46)rotate(-18)scale(.97)"/><use href="#tree" transform="translate(55 73)rotate(-8)scale(.53)"/>
-<use href="#tree" transform="translate(229 62)rotate(15)scale(-.8 .8)"/>
-</svg>
+<svg viewBox="0 0 42 46" xmlns="http://www.w3.org/2000/svg"><path fill="#f588b6" stroke="#181923" stroke-width="2.5" d="M10 3H32Q39 3 39 10V30Q39 37 32 37H28L21 44L14 37H10Q3 37 3 30V10Q3 3 10 3Z"/><path fill="#181923" d="M10 29V11L17 14V32ZM18.5 32V14L24 11V29ZM25.5 29V11L32 14V32Z"/></svg>

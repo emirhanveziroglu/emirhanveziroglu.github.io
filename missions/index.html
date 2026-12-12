@@ -17,18 +17,19 @@
     <link rel="icon" href="sunset.svg" />
     <link rel="stylesheet" href="maplibre.css" />
     <link rel="stylesheet" href="leaflet.css" />
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=3" />
   </head>
   <body>
     <main id="lock">
       <div class="landscape" aria-hidden="true"></div>
       <div class="shade"></div>
       <div class="entrance">
-        <h1 class="logo"><span>Vice</span><em>Missions</em></h1>
+        <div class="gate-pin" aria-hidden="true">
+          <i data-icon="LockKeyhole"></i>
+        </div>
         <form id="gate">
-          <div class="gatehead">
-            <i data-icon="LockKeyhole"></i> Private access
-          </div>
+          <div class="gatehead">Private access</div>
+          <h1 class="gate-title">Vice Missions</h1>
           <label class="secret"
             ><input
               type="password"
@@ -52,6 +53,6 @@
     </main>
     <script src="maplibre.js"></script>
     <script src="leaflet.js"></script>
-    <script src="lock.js?v=2"></script>
+    <script src="lock.js?v=3"></script>
   </body>
 </html>
