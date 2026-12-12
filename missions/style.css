@@ -13,6 +13,8 @@
   src: url(dm-sans500.woff2);
 }
 :root {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --pink: #ef89b5;
   --ink: #222232;
   --glass: rgba(28, 29, 48, 0.82);
@@ -420,6 +422,7 @@ nav button.shoulder:before {
 }
 .date {
   gap: 16px;
+  white-space: nowrap;
 }
 time {
   font: 500 19px DM;
@@ -438,6 +441,7 @@ aside {
   max-height: calc(100dvh - var(--top) - 36px);
 }
 .menu {
+  flex: none;
   background: rgba(22, 25, 42, 0.88);
   padding: 4px 6px;
   width: 56px;
@@ -484,6 +488,7 @@ aside {
   color: var(--pink);
 }
 .drawer {
+  min-width: 0;
   max-height: inherit;
   overflow: hidden;
   display: flex;
@@ -494,6 +499,7 @@ aside {
   backdrop-filter: blur(1px);
 }
 .drawer h2 {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -512,8 +518,9 @@ aside {
 .chosen strong {
   color: #922e5b;
 }
-.items,
-.related {
+.items {
+  min-height: 0;
+  overscroll-behavior: contain;
   overflow-y: auto;
   scrollbar-width: thin;
 }
@@ -615,6 +622,7 @@ small {
   gap: 9px;
 }
 #controls button span {
+  white-space: nowrap;
   font-size: 17px;
   letter-spacing: 0.02em;
 }
@@ -675,6 +683,7 @@ body:has(#map.placing) #stats {
   pointer-events: none;
 }
 .pane {
+  overscroll-behavior: contain;
   padding: 0 20px 20px;
   overflow-y: auto;
   max-height: calc(100dvh - var(--top) - 52px);
@@ -803,6 +812,9 @@ p {
   width: max-content;
   max-width: 90vw;
 }
+#toast {
+  pointer-events: none;
+}
 #mode {
   display: flex;
   align-items: center;
@@ -903,18 +915,30 @@ input[type="color"] {
   aside.open {
     z-index: 4;
   }
+  body:has(#card:not(:empty)) aside,
+  body:has(#card:not(:empty)) #stats,
+  aside.open ~ #controls,
+  aside.open ~ #stats {
+    display: none;
+  }
   .drawer {
     width: min(305px, calc(100vw - 64px));
     padding: 6px 10px 10px;
   }
   .menu {
     width: 44px;
-    padding: 3px 5px;
-    gap: 1px;
+    padding: 3px 0;
+    gap: 0;
   }
   .menu button {
-    width: 34px;
-    min-height: 43px;
+    width: 44px;
+    min-height: 44px;
+  }
+  .menu button:before {
+    left: 0;
+  }
+  .menu button.pending:after {
+    right: 3px;
   }
   .menu svg {
     width: 20px;
@@ -930,6 +954,7 @@ input[type="color"] {
   }
   #controls button {
     min-height: 44px;
+    min-width: 44px;
   }
   #controls button span {
     font-size: 15px;
@@ -940,8 +965,14 @@ input[type="color"] {
     height: 27px;
   }
   #controls .zoom {
-    gap: 14px;
-    margin: 8px 4px 6px;
+    gap: 17px;
+    margin: 8px 8px 7px;
+  }
+  #controls .zoom button {
+    min-width: 27px;
+  }
+  #controls .zoom button:before {
+    inset: -8.5px;
   }
   #card,
   #card.anchored {
@@ -962,6 +993,11 @@ input[type="color"] {
   }
   body:has(#map.placing) #controls {
     bottom: calc(140px + env(safe-area-inset-bottom));
+  }
+  body:has(#map.placing)
+    #controls
+    :is([data-a="search"], [data-a="newplace"], [data-a="reset"]) {
+    display: none;
   }
   nav button {
     font-size: clamp(14px, 4.4vw, 18px);
@@ -991,8 +1027,18 @@ input[type="color"] {
   }
 
   .pane {
-    max-height: 51dvh;
+    max-height: min(
+      51dvh,
+      calc(100dvh - var(--top) - 48px - env(safe-area-inset-bottom))
+    );
     padding-bottom: 15px;
+  }
+  .pane .strip,
+  dialog .strip {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #232336;
   }
 
   #toast {
@@ -1008,8 +1054,8 @@ input[type="color"] {
   .entrance {
     margin: 0;
   }
-  .pane {
-    max-height: calc(100dvh - var(--top) - 32px);
+  #card:not(.anchored) .pane {
+    max-height: calc(100dvh - var(--top) - 48px - env(safe-area-inset-bottom));
   }
 }
 .tools button:first-child {
@@ -1211,18 +1257,25 @@ input[type="color"] {
   max-height: calc(100dvh - var(--top) - 48px);
 }
 @media (max-height: 700px) {
-  body:has(#setup:not([hidden])) #controls,
-  body:has(#map.placing) #controls {
+  body:has(#setup:not([hidden])) #controls {
     top: calc(var(--top) + 85px);
     bottom: auto;
   }
-  body:has(#setup:not([hidden])) #controls .zoom {
+  body:has(#setup:not([hidden])) #controls .zoom,
+  body:has(#setup:not([hidden])) #controls [data-a="newplace"] {
     display: none;
   }
 }
 @media (max-height: 520px) {
   #stats {
     display: none;
+  }
+  #controls {
+    overflow-y: auto;
+  }
+  body:has(#map.placing) #controls {
+    top: calc(var(--top) + 10px);
+    bottom: auto;
   }
 }
 
@@ -1239,6 +1292,14 @@ body:has(#map.placing) aside {
   }
   aside.open ~ #setup {
     display: none;
+  }
+}
+@media (max-width: 759px) and (min-height: 501px) and (max-height: 700px) {
+  body:has(#setup:not([hidden])) aside {
+    max-height: calc(100dvh - var(--top) - 233px - env(safe-area-inset-bottom));
+  }
+  body:has(#setup:not([hidden])) aside.open {
+    max-height: calc(100dvh - var(--top) - 42px - env(safe-area-inset-bottom));
   }
 }
 @media (max-height: 500px) {
