@@ -127,7 +127,7 @@ h2,
 }
 .landscape {
   z-index: -3;
-  background: url(map.png) center/cover;
+  background: linear-gradient(125deg, #475f81, #a487ab, #43a5ba);
   filter: saturate(0.8);
   transform: scale(1.07) rotate(-2deg);
 }
@@ -244,27 +244,15 @@ output:not(:empty) {
   top: var(--top);
   touch-action: none;
   cursor: grab;
-  background: #3eacbf;
+  background: #c7cdd3;
+  isolation: isolate;
 }
 #map:active {
   cursor: grabbing;
 }
-.world {
-  position: absolute;
-  left: 0;
-  top: 0;
-  will-change: transform;
-}
-.world:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url(map.png) center/100% 100%;
-  filter: saturate(0.72) brightness(0.93) contrast(0.91);
-}
 .pin {
   position: absolute;
-  transform: translate(-50%, -70%);
+  transform: translate(-50%, -96%);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -861,5 +849,198 @@ input[type="color"] {
   .pane .actions button {
     font-size: 16px;
     padding: 0 7px;
+  }
+}
+#tiles,
+#pins {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+}
+#tiles {
+  z-index: 0;
+}
+#pins {
+  pointer-events: none;
+  z-index: 1;
+}
+#pins button {
+  pointer-events: auto;
+}
+.placing #pins button {
+  pointer-events: none;
+}
+#map.placing canvas {
+  cursor: crosshair;
+}
+.credits {
+  position: fixed;
+  bottom: env(safe-area-inset-bottom);
+  left: 0;
+  padding: 2px 6px;
+  background: #1a2039b8;
+  font: 10px/1.3 DM;
+  z-index: 5;
+}
+.credits a {
+  color: white;
+  text-decoration: none;
+}
+#lock .credits {
+  background: none;
+  color: #fff9;
+}
+#lock .credits a {
+  color: inherit;
+}
+#reticle {
+  pointer-events: none;
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+#reticle svg {
+  width: 44px;
+  height: 44px;
+  color: #1b172d;
+  filter: drop-shadow(0 0 2px white);
+  stroke-width: 2;
+}
+.placing #reticle {
+  display: block;
+}
+#mode {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  gap: 6px;
+  max-width: 96vw;
+  flex-wrap: wrap;
+  justify-content: center;
+  bottom: calc(30px + env(safe-area-inset-bottom));
+}
+#mode > span {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 6px;
+  max-width: 310px;
+  overflow-wrap: anywhere;
+}
+#mode button {
+  font-size: 17px;
+}
+#card {
+  bottom: calc(26px + env(safe-area-inset-bottom));
+}
+#card .address {
+  font-size: 14px;
+  opacity: 0.86;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#searchbox {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+}
+#searchbox input {
+  margin: 0;
+}
+#matches {
+  max-height: 34dvh;
+  overflow: auto;
+}
+#matches button {
+  text-align: left;
+  justify-content: start;
+  padding-inline: 0;
+  color: white;
+}
+#matches button small {
+  overflow-wrap: anywhere;
+}
+#matches output {
+  padding-bottom: 8px;
+}
+#setup {
+  position: fixed;
+  bottom: calc(32px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  width: max-content;
+  background: var(--glass);
+  padding: 12px 16px;
+  border-top: 3px solid var(--pink);
+  z-index: 1;
+}
+#setup .quick {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#setup h2 {
+  font-size: 21px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+#setup h2 button {
+  min-height: 26px;
+  padding: 0;
+}
+.quick button {
+  background: #ffffff18;
+  flex: 1;
+  font-size: 17px;
+}
+#setup small {
+  margin-bottom: 10px;
+}
+#placesummary {
+  color: #a6f1dc;
+  display: block;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+#map .pin span {
+  line-height: 1.35;
+  padding: 0 3px;
+}
+#controls button:first-child {
+  color: var(--pink);
+}
+#controls button:nth-child(2) {
+  color: #9df2e3;
+}
+#controls {
+  max-height: calc(100dvh - var(--top) - 48px);
+  overflow: auto;
+}
+body:has(#map.placing) aside {
+  display: none;
+}
+@media (max-width: 759px) {
+  #setup {
+    width: calc(100vw - 32px);
+    max-width: 400px;
+  }
+  #setup button {
+    padding-inline: 6px;
+  }
+  aside.open ~ #setup {
+    display: none;
+  }
+}
+@media (max-height: 500px) {
+  #setup {
+    display: none;
   }
 }
