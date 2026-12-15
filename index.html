@@ -1,57 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Emirhan Veziroglu</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emirhan Veziroglu</title>
+  <meta name="description" content="Vibe-coded apps for me and my friends.">
+  <meta name="theme-color" content="#ECEBF3">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ECEBF3;
+      --ink: #17161F;
+      --soft: #5D5A6E;
+      --line: #D6D3E3;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.5 Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    <!-- Bootstrap -->
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <!-- Main CSS -->
-    <link href="css/main_style.css" rel="stylesheet">
+    header { padding: clamp(56px, 11vw, 120px) 0 clamp(40px, 7vw, 72px); }
+    .by { margin: 0 0 22px; color: var(--soft); font-weight: 600; }
+    h1 {
+      margin: 0;
+      max-width: 13ch;
+      font: 700 clamp(2.5rem, 7.2vw, 5.4rem)/1.02 Unbounded, system-ui, sans-serif;
+      letter-spacing: -0.035em;
+    }
 
-    <!-- Google Fonts-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    .apps {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 28px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+    }
+    .app {
+      display: block; height: 100%;
+      background: var(--card);
+      border-radius: 26px;
+      padding: 12px 12px 24px;
+      color: inherit; text-decoration: none;
+      box-shadow: 0 1px 0 var(--line);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .app:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(40, 30, 80, .14); }
+    .app:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    .app img {
+      display: block; width: 100%; height: auto;
+      aspect-ratio: 1200 / 750; object-fit: cover;
+      border-radius: 16px;
+      background: var(--line);
+    }
+    .app .body { padding: 20px 12px 0; }
+    .app .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .app h2 { margin: 0; font: 500 1.45rem/1.2 Unbounded, system-ui, sans-serif; letter-spacing: -0.02em; }
+    .app .kind { font-size: .9rem; color: var(--soft); font-weight: 600; }
+    .app p { margin: 10px 0 0; color: var(--soft); max-width: 46ch; }
 
-    <!-- FontAwesome -->
-    <script src="https://kit.fontawesome.com/5418232f6b.js" crossorigin="anonymous"></script>
+    footer { padding: 72px 0 48px; color: var(--soft); font-size: .9rem; }
 
-  </head>
-  <body>
-    <div class="row m-0 p-0 bg-dark text-light text-center vh-90">
-        <div class="col-12 my-auto p-0 m-0">
-            <div class="row">
-                <div class="col-12 p-0 m-0">
-                    <div class="p-5">
-                        <h1 class="display-1"><span style="font-weight: bold">Emirhan Veziroglu</span></h1>
-                        <p class="lead mb-1">Management & Technology Student</p>
-                        <p class="lead m-0 p-0">Aspiring Data Scientist</p>
-                    </div>
-                </div>
+    @media (prefers-reduced-motion: reduce) { .app { transition: none; } .app:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="by">Emirhan Veziroglu</p>
+      <h1>Vibe-coded apps for me and my friends.</h1>
+    </header>
+
+    <main>
+      <ul class="apps">
+        <li>
+          <a class="app" href="bluff/">
+            <img src="images/apps/bluff-club.jpg" width="1200" height="750"
+                 alt="Bluff Club: tilted answer cards on a deep plum background, with the real answer highlighted in teal">
+            <div class="body">
+              <div class="top"><h2>Bluff Club</h2><span class="kind">Party game, up to 10 players</span></div>
+              <p>Write a fake answer, find the real one, fool your friends. Everyone plays on their own phone.</p>
             </div>
-            <div class="row">
-                <div class="col-12 p-0 m-0">
-                    <a href="https://linkedin.com/in/emirhan-veziroglu" target="_blank"><button class="btn btn-light rounded-circle text-dark mx-4 btn-circle"><i class="fa-brands fa-linkedin fa-xl m-0"></i></button></a>
-                    <a href="mailto:emirhanveziroglu@gmail.com" target="_blank"><button class="btn btn-light rounded-circle text-dark mx-4 btn-circle"><i class="fa-solid fa-envelope fa-xl m-0"></i></button></a>
-                    <a href="https://github.com/emirhanveziroglu" target="_blank"><button class="btn btn-light rounded-circle text-dark mx-4 btn-circle"><i class="fa-brands fa-github fa-xl m-0"></i></button></a>
-                </div>
+          </a>
+        </li>
+        <li>
+          <a class="app" href="missions/">
+            <img src="images/apps/vice-missions.jpg" width="1200" height="750"
+                 alt="Vice Missions: a teal-and-sand street map with pink mission pins and a dark list of the day's missions">
+            <div class="body">
+              <div class="top"><h2>Vice Missions</h2><span class="kind">Private, password needed</span></div>
+              <p>My day as a mission map: home, work, the gym and one-off stops, pinned on a real street map.</p>
             </div>
-        </div>
-    </div>
-    <div class="row m-0 p-0 bg-dark vh-10">
-        <div class="p-5 my-auto text-light text-center">
-            <small>Copyright &copy; 2022 &middot; All Rights Reserved</small>
-        </div>
-    </div>
+          </a>
+        </li>
+      </ul>
+    </main>
 
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
-    <script src="js/jquery-3.4.1.min.js"></script>
-
-    <!-- Include all compiled plugins (below), or include individual files as needed -->
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap.js"></script>
-  </body>
+    <footer>&copy; 2026 Emirhan Veziroglu</footer>
+  </div>
+</body>
 </html>
